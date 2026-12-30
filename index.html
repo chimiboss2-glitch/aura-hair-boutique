@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Hair — Perruques Naturelles à Douala</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body{margin:0;background:#fff9f5;color:#4a0e2e;font-family:"Plus Jakarta Sans",sans-serif}
+    .serif{font-family:"Playfair Display",Georgia,serif}
+    .grad{background:linear-gradient(135deg,#4a0e2e,#d81b60 70%,#d4af37)}
+    .pink-grad{background:linear-gradient(135deg,#d81b60,#ec407a)}
+    .hidden{display:none!important}
+    .float{animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+  </style>
+</head>
+<body>
+  <div class="pink-grad text-white text-center text-xs sm:text-sm py-2 px-4 font-semibold">
+    Livraison gratuite à Douala dès 50 000 FCFA · Perruques 100% naturelles
+  </div>
+
+  <header class="sticky top-0 z-30 bg-[#fff9f5]/95 backdrop-blur border-b border-pink-100">
+    <div class="max-w-7xl mx-auto h-16 sm:h-20 px-4 sm:px-6 flex items-center gap-3">
+      <a href="#" class="flex items-center gap-2 shrink-0">
+        <span class="grad text-[#f9dc6d] w-10 h-10 rounded-full flex items-center justify-center serif text-xl font-bold">A</span>
+        <span class="serif text-xl sm:text-2xl font-extrabold">Aura <b class="text-pink-600">Hair</b></span>
+      </a>
+      <div class="relative flex-1 max-w-md mx-auto">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-pink-600 text-sm"></i>
+        <input id="search" type="search" placeholder="Rechercher un modèle..." class="w-full rounded-full border border-pink-200 py-2.5 pl-10 pr-4 text-sm outline-none focus:border-pink-600">
+      </div>
+      <button id="cartBtn" class="pink-grad text-white rounded-full px-4 py-2.5 font-bold text-sm shrink-0 flex gap-2 items-center">
+        <i class="fa-solid fa-bag-shopping"></i><span class="hidden sm:inline">Panier</span><b id="badge" class="bg-yellow-400 text-[#4a0e2e] rounded-full min-w-5 h-5 px-1">0</b>
+      </button>
+      <button id="adminBtn" type="button" aria-label="Connexion admin" title="Espace admin" class="w-10 h-10 rounded-full border border-pink-200 text-[#4a0e2e]/70 hover:text-pink-600 hover:bg-pink-50">
+        <i class="fa-solid fa-lock"></i>
+      </button>
+    </div>
+  </header>
+
+  <div id="adminBar" class="hidden sticky top-16 sm:top-20 z-20 bg-[#2a0619] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span class="font-bold"><i class="fa-solid fa-circle text-emerald-400 mr-2"></i>Mode admin actif <span id="productCount" class="font-normal text-white/60 ml-1"></span></span>
+      <div class="flex items-center gap-2">
+        <button id="adminAddProductBtn" type="button" class="rounded-full bg-yellow-400 text-[#2a0619] px-3 py-1.5 font-bold"><i class="fa-solid fa-plus mr-1"></i>Ajouter un modèle</button>
+        <button id="logoutBtn" type="button" class="rounded-full bg-white/10 hover:bg-white/20 px-3 py-1.5 font-semibold"><i class="fa-solid fa-right-from-bracket mr-1"></i>Se déconnecter</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="grad text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 min-h-[420px] sm:min-h-[480px] flex items-center">
+        <div class="max-w-2xl">
+          <span class="inline-block border border-yellow-300/60 bg-yellow-300/10 rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider text-yellow-200">
+            <i class="fa-solid fa-crown mr-2"></i>Collection naturelle
+          </span>
+          <h1 class="serif text-4xl sm:text-6xl font-extrabold leading-tight mt-5">L'élégance absolue avec <span class="text-yellow-300">Aura Hair</span></h1>
+          <p class="mt-5 text-white/85 max-w-xl">Perruques naturelles sélectionnées avec soin à Douala : lisses, ondulées, bouclées et coupes Bob.</p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#catalogue" class="pink-grad rounded-full px-6 py-3 font-bold text-sm">Découvrir le catalogue</a>
+            <a id="waHero" href="#" target="_blank" class="rounded-full px-6 py-3 border border-white/30 bg-white/10 font-bold text-sm"><i class="fa-brands fa-whatsapp text-green-400 mr-2"></i>WhatsApp Direct</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+      <div class="flex items-end justify-between gap-4 mb-8">
+        <div><p class="text-pink-600 text-xs font-extrabold uppercase tracking-widest">Boutique</p><h2 class="serif text-3xl sm:text-4xl font-extrabold mt-1">Nos Modèles Disponibles</h2></div>
+        <select id="sort" class="rounded-full border border-pink-200 bg-white px-4 py-2 text-sm font-semibold">
+          <option value="newest">Nouveautés</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option>
+        </select>
+      </div>
+      <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </section>
+
+    <section class="bg-pink-50 border-y border-pink-100 py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <h2 class="serif text-3xl sm:text-4xl font-extrabold text-center">Confiance & Éclat</h2>
+        <div class="grid md:grid-cols-3 gap-6 mt-8">
+          <article class="bg-white rounded-3xl p-6 border border-pink-100"><p class="text-yellow-500 mb-3">★★★★★</p><p class="italic">« Ondulée sublime, livraison rapide à Bonapriso. »</p><b class="block mt-4">Clarisse M. · Douala</b></article>
+          <article class="bg-white rounded-3xl p-6 border border-pink-100"><p class="text-yellow-500 mb-3">★★★★★</p><p class="italic">« Coupe propre et service WhatsApp très réactif. »</p><b class="block mt-4">Nadia K. · Yaoundé</b></article>
+          <article class="bg-white rounded-3xl p-6 border border-pink-100"><p class="text-yellow-500 mb-3">★★★★★</p><p class="italic">« Densité parfaite, la lace se fond naturellement. »</p><b class="block mt-4">Estelle T. · Douala</b></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="grad text-white py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <b class="serif text-xl">Aura <span class="text-yellow-300">Hair</span></b>
+      <a id="waFooter" href="#" target="_blank" class="text-green-400 font-bold"><i class="fa-brands fa-whatsapp mr-2"></i>+237 6 91 03 98 93</a>
+      <small class="text-white/60">© 2026 Aura Hair</small>
+    </div>
+  </footer>
+
+  <a id="waFloat" href="#" target="_blank" class="float fixed bottom-5 right-5 z-30 w-14 h-14 bg-green-500 text-white rounded-full flex items-center justify-center text-3xl shadow-2xl border-2 border-white" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+  <div id="cartOverlay" class="hidden fixed inset-0 z-40 bg-[#2a0619]/60">
+    <aside class="ml-auto h-full w-full max-w-md bg-white p-6 flex flex-col">
+      <div class="flex justify-between items-center border-b border-pink-100 pb-4"><h3 class="serif text-2xl font-extrabold">Votre Panier</h3><button id="closeCart" class="text-xl">×</button></div>
+      <div id="cartList" class="flex-1 overflow-y-auto py-4"></div>
+      <div class="border-t border-pink-100 pt-4"><div class="flex justify-between mb-4"><span>Sous-total</span><b id="subtotal">0 FCFA</b></div><a id="waOrder" href="#" target="_blank" class="bg-green-500 text-white rounded-xl w-full py-3 flex justify-center gap-2 font-bold"><i class="fa-brands fa-whatsapp text-xl"></i>Commander sur WhatsApp</a></div>
+    </aside>
+  </div>
+
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-[#2a0619]/75 backdrop-blur-sm items-center justify-center p-4">
+    <form id="loginForm" class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="serif text-xl font-extrabold">Connexion Admin</h3>
+        <button id="closeLogin" type="button" aria-label="Fermer" class="w-8 h-8 rounded-full hover:bg-pink-50">×</button>
+      </div>
+      <label for="adminPassword" class="block text-sm font-semibold mb-2">Mot de passe</label>
+      <input id="adminPassword" type="password" required autocomplete="current-password" class="w-full rounded-xl border border-pink-200 px-4 py-3 outline-none focus:border-pink-600">
+      <p id="loginError" class="hidden text-sm text-rose-600 font-semibold mt-2">Mot de passe incorrect.</p>
+      <button type="submit" class="pink-grad text-white rounded-xl w-full py-3 mt-4 font-bold">Déverrouiller</button>
+      <p class="text-xs text-[#4a0e2e]/55 mt-4">La connexion, les fiches produits et les photos sont enregistrées uniquement dans ce navigateur.</p>
+    </form>
+  </div>
+
+  <div id="productModal" class="hidden fixed inset-0 z-50 bg-[#2a0619]/75 backdrop-blur-sm items-center justify-center p-4">
+    <form id="productForm" class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto p-6">
+      <div class="flex items-center justify-between mb-5">
+        <div><h3 id="productModalTitle" class="serif text-xl font-extrabold">Nouveau modèle</h3><p class="text-xs text-[#4a0e2e]/60 mt-1">Cette fiche sera visible dans le catalogue.</p></div>
+        <button id="closeProductModal" type="button" aria-label="Fermer" class="w-8 h-8 rounded-full hover:bg-pink-50">×</button>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-5">
+        <div class="sm:col-span-1">
+          <div class="aspect-[3/4] rounded-2xl bg-pink-50 overflow-hidden border border-pink-100">
+            <img id="productPhotoPreview" alt="Aperçu de la photo" class="w-full h-full object-cover">
+          </div>
+          <label for="productPhotoInput" class="block text-center cursor-pointer rounded-xl border border-pink-200 bg-pink-50 hover:bg-pink-100 px-3 py-3 mt-3 text-sm font-bold text-pink-700"><i class="fa-solid fa-upload mr-2"></i>Choisir une photo</label>
+          <input id="productPhotoInput" type="file" accept="image/*" class="hidden">
+          <p id="photoName" class="text-xs text-center text-[#4a0e2e]/60 mt-2">Photo obligatoire pour un nouveau modèle</p>
+        </div>
+        <div class="sm:col-span-2 space-y-3">
+          <div>
+            <label for="productTitle" class="block text-sm font-semibold mb-1">Nom du modèle</label>
+            <input id="productTitle" type="text" maxlength="80" required class="w-full rounded-xl border border-pink-200 px-4 py-2.5 outline-none focus:border-pink-600">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="productCategory" class="block text-sm font-semibold mb-1">Catégorie</label>
+              <select id="productCategory" class="w-full rounded-xl border border-pink-200 bg-white px-3 py-2.5">
+                <option>Lisses</option><option>Ondulées</option><option>Bouclées</option><option>Bob</option>
+              </select>
+            </div>
+            <div>
+              <label for="productPrice" class="block text-sm font-semibold mb-1">Prix (FCFA)</label>
+              <input id="productPrice" type="number" min="1000" step="500" required class="w-full rounded-xl border border-pink-200 px-3 py-2.5">
+            </div>
+          </div>
+          <div>
+            <label for="productDescription" class="block text-sm font-semibold mb-1">Description</label>
+            <textarea id="productDescription" rows="5" maxlength="500" required placeholder="Texture, longueur, lace, entretien..." class="w-full rounded-xl border border-pink-200 px-4 py-3 outline-none focus:border-pink-600"></textarea>
+          </div>
+        </div>
+      </div>
+      <p id="productError" class="hidden text-sm font-semibold text-rose-600 mt-4"></p>
+      <div class="flex flex-wrap gap-3 mt-5">
+        <button type="submit" class="pink-grad text-white rounded-xl flex-1 py-3 font-bold"><i class="fa-solid fa-floppy-disk mr-2"></i>Enregistrer et publier</button>
+        <button id="cancelProductEdit" type="button" class="rounded-xl border border-pink-200 px-5 py-3 font-semibold">Annuler</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const phone="237691039893";
+    const wa=(text)=>`https://wa.me/${phone}`+(text?`?text=${encodeURIComponent(text)}`:"");
+    const seedProducts=[
+      ["Ondulée Acajou Volume","Ondulées",68000,"#7A2E23"],
+      ["Bouclée Naturelle HD","Bouclées",72000,"#1E1518"],
+      ["Bob Lisse Cuivré","Bob",45000,"#9E3B24"],
+      ["Lisse Brun Miel","Lisses",75000,"#6E4A32"],
+      ["Collection Bob 4 Styles","Bob",52000,"#9E6A40"],
+      ["Deep Wave Longue","Bouclées",88000,"#2A1B19"],
+      ["Pixie Cut & Ondes Courtes","Bob",42000,"#6D1B36"],
+      ["Bouclée Chocolat Lace","Bouclées",74000,"#4A2A1D"]
+    ].map((p,i)=>({id:i+1,title:p[0],category:p[1],price:p[2],color:p[3],description:[
+      "Ondulations glamour acajou profond avec volume aérien et lace naturelle.",
+      "Boucles rebondissantes sur lace HD transparente avec raie naturelle.",
+      "Carré court cuivré lumineux, coupe nette et toucher soyeux.",
+      "Longueur lisse brun miel aux reflets chauds et tombé fluide.",
+      "Quatre inspirations carré en lace frontale souple.",
+      "Vagues profondes XXL chocolat et noir intense.",
+      "Coupes courtes sculptées et finger waves élégantes.",
+      "Boucles chocolat riches et volumineuses avec lace pré-épilée."
+    ][i]}));
+    const CATALOG_KEY="aura_hair_catalog_v2";
+    const PHOTO_KEY="aura_hair_product_photos_v1";
+    const ADMIN_SESSION_KEY="aura_hair_admin_session";
+    const ADMIN_PASSWORD_KEY="aura_hair_admin_password";
+    const DEFAULT_ADMIN_PASSWORD="aura2026";
+    let products=loadProducts(),cart=[],query="",isAdmin=sessionStorage.getItem(ADMIN_SESSION_KEY)==="true",editingProductId=null,pendingProductPhoto="";
+    try {
+      const savedPhotos=JSON.parse(localStorage.getItem(PHOTO_KEY)||"{}");
+      products.forEach(p=>{if(typeof savedPhotos[p.id]==="string")p.photo=savedPhotos[p.id]});
+    } catch (error) {
+      console.warn("Photos sauvegardées illisibles; les visuels par défaut sont utilisés.",error);
+    }
+    function loadProducts(){
+      try{
+        const saved=JSON.parse(localStorage.getItem(CATALOG_KEY)||"null");
+        if(Array.isArray(saved)&&saved.every(p=>p&&Number.isInteger(p.id)&&typeof p.title==="string"&&typeof p.category==="string"&&Number.isFinite(Number(p.price))&&typeof p.description==="string"))return saved;
+      }catch(error){console.warn("Catalogue sauvegardé illisible; le catalogue initial est utilisé.",error)}
+      return seedProducts.map(p=>({...p}));
+    }
+    function escapeHtml(value){
+      return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    }
+    function image(p){
+      if(p.photo)return p.photo;
+      const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="640"><defs><linearGradient id="g" y2="1"><stop stop-color="#fff9f5"/><stop offset="1" stop-color="#fce4ef"/></linearGradient></defs><rect width="480" height="640" fill="url(#g)"/><ellipse cx="240" cy="290" rx="155" ry="210" fill="${p.color}"/><ellipse cx="240" cy="300" rx="78" ry="100" fill="#e8b794"/><path d="M165 260Q240 190 315 260Q300 150 240 145Q180 150 165 260" fill="${p.color}"/><rect x="42" y="560" width="396" height="52" rx="26" fill="#2a0619"/><text x="240" y="592" text-anchor="middle" fill="#f9dc6d" font-family="sans-serif" font-weight="700" font-size="16">${p.category.toUpperCase()}</text></svg>`;
+      return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+    }
+    function fcfa(n){return n.toLocaleString("fr-FR")+" FCFA"}
+    function render(){
+      let list=products.filter(p=>p.title.toLowerCase().includes(query)||p.category.toLowerCase().includes(query)||p.description.toLowerCase().includes(query));
+      const sort=document.getElementById("sort").value;if(sort==="asc")list.sort((a,b)=>a.price-b.price);if(sort==="desc")list.sort((a,b)=>b.price-a.price);
+      document.getElementById("productCount").textContent=`· ${products.length} modèle(s)`;
+      document.getElementById("adminAddProductBtn").disabled=products.length>=20;
+      document.getElementById("adminAddProductBtn").classList.toggle("opacity-50",products.length>=20);
+      document.getElementById("grid").innerHTML=list.map(p=>`<article class="bg-white rounded-3xl overflow-hidden border border-pink-100 shadow-sm"><div class="aspect-[3/4] overflow-hidden relative"><img src="${escapeHtml(image(p))}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover">${isAdmin?`<button type="button" data-edit="${p.id}" class="absolute bottom-3 left-3 right-3 rounded-full bg-[#2a0619]/90 text-white py-2.5 text-xs font-bold shadow"><i class="fa-solid fa-pen mr-1.5"></i>Modifier la fiche</button>`:""}</div><div class="p-4"><span class="text-[11px] font-bold text-pink-600">${escapeHtml(p.category)}</span><h3 class="serif text-lg font-bold mt-1">${escapeHtml(p.title)}</h3><p class="text-pink-600 font-extrabold mt-1">${fcfa(p.price)}</p><p class="text-sm text-[#4a0e2e]/70 mt-2">${escapeHtml(p.description)}</p><button data-add="${p.id}" class="pink-grad text-white rounded-xl w-full py-2.5 mt-4 font-bold text-sm"><i class="fa-solid fa-bag-shopping mr-2"></i>Ajouter au panier</button></div></article>`).join("");
+      document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>add(+b.dataset.add));
+      document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openProductEditor(+b.dataset.edit));
+    }
+    function syncAdminState(){
+      document.getElementById("adminBar").classList.toggle("hidden",!isAdmin);
+      document.querySelector("#adminBtn i").className=isAdmin?"fa-solid fa-lock-open text-emerald-600":"fa-solid fa-lock";
+      document.getElementById("adminBtn").title=isAdmin?"Mode admin actif":"Espace admin";
+      render();
+    }
+    function openProductEditor(productId=null){
+      if(!isAdmin)return;
+      if(productId===null&&products.length>=20){alert("Le catalogue est limité à 20 modèles.");return}
+      const product=productId===null?null:products.find(p=>p.id===productId);
+      if(productId!==null&&!product)return;
+      editingProductId=productId;
+      pendingProductPhoto=product?.photo||"";
+      document.getElementById("productForm").reset();
+      document.getElementById("productError").classList.add("hidden");
+      document.getElementById("productModalTitle").textContent=product?"Modifier le modèle":"Ajouter un modèle";
+      document.getElementById("productTitle").value=product?.title||"";
+      document.getElementById("productCategory").value=product?.category||"Ondulées";
+      document.getElementById("productPrice").value=product?.price||"";
+      document.getElementById("productDescription").value=product?.description||"";
+      document.getElementById("productPhotoPreview").src=product?image(product):"";
+      document.getElementById("photoName").textContent=product?.photo?"Photo actuelle conservée si aucune nouvelle photo n’est choisie":product?"Aucune photo personnalisée":"Photo obligatoire pour un nouveau modèle";
+      document.getElementById("productModal").classList.remove("hidden");
+      document.getElementById("productModal").classList.add("flex");
+    }
+    function closeProductEditor(){
+      document.getElementById("productModal").classList.add("hidden");
+      pendingProductPhoto="";
+      editingProductId=null;
+    }
+    function compressImage(file){
+      return new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onerror=()=>reject(new Error("Lecture de la photo impossible."));
+        reader.onload=()=>{
+          const img=new Image();
+          img.onerror=()=>reject(new Error("Format de photo non pris en charge."));
+          img.onload=()=>{
+            const scale=Math.min(1,900/img.width);
+            const canvas=document.createElement("canvas");
+            canvas.width=Math.max(1,Math.round(img.width*scale));
+            canvas.height=Math.max(1,Math.round(img.height*scale));
+            const ctx=canvas.getContext("2d");
+            if(!ctx){reject(new Error("Compression photo indisponible."));return}
+            ctx.drawImage(img,0,0,canvas.width,canvas.height);
+            resolve(canvas.toDataURL("image/jpeg",.78));
+          };
+          img.src=reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    function add(id){const p=products.find(x=>x.id===id),i=cart.find(x=>x.id===id);i?i.qty++:cart.push({...p,qty:1});renderCart();document.getElementById("cartOverlay").classList.remove("hidden")}
+    function renderCart(){
+      document.getElementById("badge").textContent=cart.reduce((n,x)=>n+x.qty,0);
+      const total=cart.reduce((n,x)=>n+x.price*x.qty,0);
+      document.getElementById("subtotal").textContent=fcfa(total);
+      document.getElementById("cartList").innerHTML=cart.length?cart.map((p,i)=>`<div class="flex gap-3 p-3 rounded-2xl bg-[#fff9f5] mb-3"><img src="${escapeHtml(image(p))}" alt="" class="w-16 h-20 rounded-xl object-cover"><div class="flex-1"><b>${escapeHtml(p.title)}</b><p class="text-pink-600 font-bold">${fcfa(p.price*p.qty)}</p><button data-dec="${i}" class="mt-2 rounded-full border px-3">−</button><span class="px-3">${p.qty}</span><button data-inc="${i}" class="rounded-full border px-3">+</button></div></div>`).join(""):"<p class='text-center py-12 text-[#4a0e2e]/50'>Votre panier est vide</p>";
+      document.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{cart[+b.dataset.dec].qty--;if(cart[+b.dataset.dec].qty<1)cart.splice(+b.dataset.dec,1);renderCart()});
+      document.querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>{cart[+b.dataset.inc].qty++;renderCart()});
+      const lines=["Bonjour Aura Hair, voici ma commande :","",...cart.map(p=>`- ${p.qty}x ${p.title} : ${fcfa(p.price*p.qty)}`),"",`Sous-total : ${fcfa(total)}`];
+      document.getElementById("waOrder").href=cart.length?wa(lines.join("\n")):wa("Bonjour Aura Hair");
+    }
+    const direct=wa("Bonjour Aura Hair, je souhaite des informations sur vos perruques naturelles.");
+    ["waHero","waFooter","waFloat"].forEach(id=>document.getElementById(id).href=direct);
+    document.getElementById("search").oninput=e=>{query=e.target.value.toLowerCase();render()};
+    document.getElementById("sort").onchange=render;
+    document.getElementById("cartBtn").onclick=()=>document.getElementById("cartOverlay").classList.remove("hidden");
+    document.getElementById("closeCart").onclick=()=>document.getElementById("cartOverlay").classList.add("hidden");
+    document.getElementById("cartOverlay").onclick=e=>{if(e.target.id==="cartOverlay")e.currentTarget.classList.add("hidden")};
+    document.getElementById("adminBtn").onclick=()=>{
+      if(isAdmin)return;
+      document.getElementById("loginError").classList.add("hidden");
+      document.getElementById("adminPassword").value="";
+      document.getElementById("loginModal").classList.remove("hidden");
+      document.getElementById("loginModal").classList.add("flex");
+    };
+    document.getElementById("closeLogin").onclick=()=>document.getElementById("loginModal").classList.add("hidden");
+    document.getElementById("loginModal").onclick=e=>{if(e.target.id==="loginModal")e.currentTarget.classList.add("hidden")};
+    document.getElementById("loginForm").onsubmit=e=>{
+      e.preventDefault();
+      const password=localStorage.getItem(ADMIN_PASSWORD_KEY)||DEFAULT_ADMIN_PASSWORD;
+      if(document.getElementById("adminPassword").value===password){
+        isAdmin=true;sessionStorage.setItem(ADMIN_SESSION_KEY,"true");
+        document.getElementById("loginModal").classList.add("hidden");
+        syncAdminState();
+      }else document.getElementById("loginError").classList.remove("hidden");
+    };
+    document.getElementById("logoutBtn").onclick=()=>{isAdmin=false;sessionStorage.removeItem(ADMIN_SESSION_KEY);syncAdminState()};
+    document.getElementById("adminAddProductBtn").onclick=()=>openProductEditor();
+    document.getElementById("closeProductModal").onclick=closeProductEditor;
+    document.getElementById("cancelProductEdit").onclick=closeProductEditor;
+    document.getElementById("productModal").onclick=e=>{if(e.target.id==="productModal")closeProductEditor()};
+    document.getElementById("productPhotoInput").onchange=async e=>{
+      const file=e.target.files[0];e.target.value="";
+      if(!file)return;
+      try{
+        pendingProductPhoto=await compressImage(file);
+        document.getElementById("productPhotoPreview").src=pendingProductPhoto;
+        document.getElementById("photoName").textContent=file.name;
+        document.getElementById("productError").classList.add("hidden");
+      }catch(error){
+        console.error("La photo n'a pas pu être lue.",error);
+        const message="La photo n’a pas pu être lue. Choisissez un autre fichier image.";
+        const errorEl=document.getElementById("productError");
+        errorEl.textContent=message;errorEl.classList.remove("hidden");
+      }
+    };
+    document.getElementById("productForm").onsubmit=e=>{
+      e.preventDefault();
+      if(!isAdmin)return;
+      const existing=editingProductId===null?null:products.find(p=>p.id===editingProductId);
+      if(!existing&&!pendingProductPhoto){
+        const errorEl=document.getElementById("productError");
+        errorEl.textContent="Ajoutez une photo avant de publier ce modèle.";errorEl.classList.remove("hidden");return;
+      }
+      const product={
+        id:existing?.id??(products.reduce((max,p)=>Math.max(max,p.id),0)+1),
+        title:document.getElementById("productTitle").value.trim(),
+        category:document.getElementById("productCategory").value,
+        price:Number(document.getElementById("productPrice").value),
+        description:document.getElementById("productDescription").value.trim(),
+        color:existing?.color||"#7A2E23",
+        photo:pendingProductPhoto||existing?.photo||""
+      };
+      const updated=existing?products.map(p=>p.id===product.id?product:p):[...products,product];
+      try{
+        localStorage.setItem(CATALOG_KEY,JSON.stringify(updated));
+        localStorage.removeItem(PHOTO_KEY);
+        products=updated;
+        render();
+        closeProductEditor();
+      }catch(error){
+        console.error("Le modèle n’a pas pu être enregistré.",error);
+        const errorEl=document.getElementById("productError");
+        errorEl.textContent="Enregistrement impossible : le stockage du navigateur est plein. Essayez une photo plus légère.";errorEl.classList.remove("hidden");
+      }
+    };
+    render();renderCart();syncAdminState();
+  </script>
+</body>
+</html>
